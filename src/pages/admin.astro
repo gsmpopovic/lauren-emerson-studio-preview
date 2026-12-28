@@ -1,5 +1,6 @@
 ---
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import {settings,safeExternal} from '../lib/content';
 ---
-<Base title="Site editor" noindex><section class="admin-page"><h1>Edit your portfolio</h1><p>Sign into Pages CMS to update collections, images, captions and site information. Changes are saved to GitHub and published after deployment.</p><a class="text-link" href={safeExternal(settings.cmsUrl)||'https://app.pagescms.org'}>Open Pages CMS ↗</a></section></Base>
+<Base title="Site editor" noindex><section class="admin-page"><h1>Edit your portfolio</h1><p>Sign into Pages CMS to update collections, images, captions and site information. Changes are saved to GitHub and published after deployment.</p><a class="text-link" href={safeExternal(settings.cmsUrl)||'https://app.pagescms.org'}>Open Pages CMS <Icon name="arrow-up-right"/></a></section></Base>

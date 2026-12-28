@@ -1,0 +1,17 @@
+---
+interface Props {
+  name: 'arrow-up-right' | 'arrow-down' | 'arrow-left' | 'arrow-right' | 'expand' | 'close' | 'chevron-left' | 'chevron-right';
+}
+const {name}=Astro.props;
+const paths={
+  'arrow-up-right':'M5 19 19 5M7 5h12v12',
+  'arrow-down':'M12 4v16m-7-7 7 7 7-7',
+  'arrow-left':'M20 12H4m7-7-7 7 7 7',
+  'arrow-right':'M4 12h16m-7-7 7 7-7 7',
+  'expand':'M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7',
+  'close':'m6 6 12 12M18 6 6 18',
+  'chevron-left':'m15 5-7 7 7 7',
+  'chevron-right':'m9 5 7 7-7 7',
+};
+---
+<svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={paths[name]}/></svg>

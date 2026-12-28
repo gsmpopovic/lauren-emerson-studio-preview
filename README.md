@@ -16,7 +16,7 @@ Open the URL Astro prints. No backend or database is required.
 
 - content/settings.yml: studio name, logo, homepage hero, social and newsletter settings.
 - content/collections: three collections with covers, artist statements, gallery images and captions.
-- content/about.yml: the additional existing page found in the sitemap; menu visibility is off by default.
+- content/about.yml: the additional existing page found in the sitemap; visible in the main navigation and footer; visibility remains editable in Pages CMS.
 - public/images: optimized local images.
 - archive: private extraction including original HTML, sitemap, original-resolution CDN files, source stylesheets and manifest. It is excluded from Git. Keep artwork masters private; reference vendor assets are not production dependencies.
 - .pages.yml: Pages CMS configuration.
@@ -46,7 +46,7 @@ GitHub Pages is free for public repos but is not intended for sites primarily fa
 
 Open https://app.pagescms.org, install the GitHub App for this repository only, and select the project. Invite Lauren by email or use her GitHub account. Pages CMS reads .pages.yml; Lauren can update the hero, logo, settings, art collections, descriptions, captions and galleries. Her saves are Git commits and trigger the deployment. To open the project's editor directly from /admin/, set cmsUrl in content/settings.yml to https://app.pagescms.org/github/OWNER/REPO.
 
-The original Get Mail! link was empty; supply the newsletter URL to enable it. The unused cart and default Squarespace Dribbble link were removed. Artwork colors are preserved in galleries; monochrome is a design treatment, not destructive editing. The imported source scripts are inventoried, not required by the replacement site. No repository, CMS user, or DNS record has been created or changed.
+The original Get Mail! link was empty; supply the newsletter URL to enable it. The unused cart and default Squarespace Dribbble link were removed. Artwork colors are preserved in galleries; monochrome is a design treatment, not destructive editing. The imported source scripts are inventoried, not required by the replacement site. The preview is deployed to GitHub Pages; the original Squarespace site and DNS remain unchanged.
 
 ## Re-import
 
