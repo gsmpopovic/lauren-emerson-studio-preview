@@ -1,0 +1,25 @@
+---
+import {settings,about,collections,url,safeExternal} from '../lib/content';
+import '@fontsource/poppins/400.css';
+import '@fontsource/manrope/400.css';
+import '@fontsource/manrope/500.css';
+import '../styles/global.css';
+interface Props {title?:string;description?:string;image?:string;current?:string;noindex?:boolean}
+const {title,description='Photography, luminaires and mosaics by Lauren Emerson.',image,current,noindex=false}=Astro.props;
+const pageTitle=title?title+' — '+settings.title:settings.title;
+const instagram=safeExternal(settings.instagram),newsletter=safeExternal(settings.newsletterUrl);
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{pageTitle}</title><meta name="description" content={description}/><meta property="og:title" content={pageTitle}/><meta property="og:description" content={description}/><meta property="og:image" content={new URL(url(image||settings.heroImage||settings.logo),Astro.site).href}/><link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/>{(noindex||import.meta.env.BASE_URL.includes("preview"))&&<meta name="robots" content="noindex,nofollow"/>}</head>
+<body data-page={current||'other'}><a href="#main" class="skip-link">Skip to content</a><header class="site-header"><a class="brand" href={url('/')} aria-label={settings.title+' home'}><img src={url(settings.logo)} alt={settings.title} width="1043" height="163"/></a><button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span>Menu</button><nav id="site-nav" class="navigation" aria-label="Main navigation"><a href={url('/')} aria-current={current==='home'?'page':undefined}>Work</a>{collections.map(c=><a href={url('/home/'+c.slug+'/')} aria-current={current===c.slug?'page':undefined}>{c.title}</a>)}{about.showInNavigation&&<a href={url('/about-1/')}>About</a>}{newsletter&&<a class="newsletter-link" href={newsletter}>{settings.newsletterLabel||'Get Mail!'}</a>}</nav></header><main id="main"><slot/></main><footer class="site-footer"><a href={url('/')} class="footer-brand">{settings.footerText}</a><div class="footer-links">{settings.contactEmail&&<a href={'mailto:'+settings.contactEmail}>Contact</a>}{instagram&&<a href={instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>}</div></footer>
+<script>
+document.documentElement.classList.add('js');
+const toggle=document.querySelector<HTMLButtonElement>('.menu-toggle'),nav=document.getElementById('site-nav');
+toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));nav?.classList.toggle('is-open',!open);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle?.getAttribute('aria-expanded')==='true'){toggle.setAttribute('aria-expanded','false');nav?.classList.remove('is-open');toggle.focus();}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if('IntersectionObserver' in window){document.documentElement.classList.add('reveal-ready');const obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('is-visible');obs.unobserve(e.target);}},{threshold:.08,rootMargin:'0px 0px -20px 0px'});document.querySelectorAll('[data-reveal]').forEach(e=>obs.observe(e));}
+ const layers=[...document.querySelectorAll<HTMLElement>('[data-parallax]')];let pending=false;
+ function draw(){pending=false;for(const l of layers){const r=l.parentElement!.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;l.style.setProperty('--parallax',Math.max(-55,Math.min(55,(r.top+r.height/2-innerHeight/2)*.12))+'px');}}
+ function requestDraw(){if(!pending){pending=true;requestAnimationFrame(draw);}}addEventListener('scroll',requestDraw,{passive:true});addEventListener('resize',requestDraw,{passive:true});requestDraw();
+}
+</script></body></html>

@@ -1,0 +1,34 @@
+title: Photography
+slug: photography
+order: 1
+cover: /images/covers/photography.webp
+coverAlt: Photography
+description: East Kham, Tibet.
+gallery:
+- image: /images/photography/01-img-3370-tibet.webp
+  alt: Photograph from the East Kham gallery 1
+  caption: ''
+- image: /images/photography/02-tibet-horse.webp
+  alt: Photograph from the East Kham gallery 2
+  caption: ''
+- image: /images/photography/03-img-2985.webp
+  alt: Photograph from the East Kham gallery 3
+  caption: ''
+- image: /images/photography/04-monastery-china.webp
+  alt: Photograph from the East Kham gallery 4
+  caption: ''
+- image: /images/photography/05-img-3466-tibet.webp
+  alt: Photograph from the East Kham gallery 5
+  caption: ''
+- image: /images/photography/06-img-3772-tibet.webp
+  alt: Photograph from the East Kham gallery 6
+  caption: ''
+- image: /images/photography/07-img-2373.webp
+  alt: Photograph from the East Kham gallery 7
+  caption: ''
+- image: /images/photography/08-img-2986.webp
+  alt: Photograph from the East Kham gallery 8
+  caption: ''
+- image: /images/photography/09-img-2911.webp
+  alt: Photograph from the East Kham gallery 9
+  caption: ''

@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import {about,url,settings} from '../lib/content';
+---
+<Base title={about.title} description={about.description} image={about.image} current="about"><article class="about-page"><div class="about-copy"><h1>{about.title}</h1><p>{about.description}</p>{settings.contactEmail&&<a class="text-link" href={'mailto:'+settings.contactEmail}>Work with us ↗</a>}</div>{about.image&&<img src={url(about.image)} alt={about.imageAlt}/>}</article></Base>

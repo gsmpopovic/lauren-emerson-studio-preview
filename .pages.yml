@@ -1,0 +1,54 @@
+media:
+  input: public/images
+  output: /images
+  categories: [image]
+  rename: safe
+  maxsize: 8MB
+content:
+  - name: site
+    label: Site settings
+    type: file
+    path: content/settings.yml
+    fields:
+      - {name: title, label: Studio name, type: string, required: true}
+      - {name: logo, type: image, required: true}
+      - {name: heroTitle, label: Homepage headline, type: string, required: true}
+      - {name: heroImage, label: Homepage hero image, type: image, required: true}
+      - {name: heroAlt, label: Hero image description, type: string}
+      - {name: footerText, label: Footer text, type: string}
+      - {name: instagram, label: Instagram URL, type: string}
+      - {name: contactEmail, label: Contact email, type: string}
+      - {name: newsletterUrl, label: Newsletter URL, type: string}
+      - {name: newsletterLabel, label: Newsletter button text, type: string}
+  - name: collections
+    label: Portfolio collections
+    type: collection
+    path: content/collections
+    format: yaml
+    filename: "{fields.slug}.yml"
+    subfolders: false
+    fields:
+      - {name: title, type: string, required: true}
+      - {name: slug, label: URL name, type: string, required: true, pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"}
+      - {name: order, label: Display order, type: number, required: true}
+      - {name: cover, label: Collection cover, type: image, required: true}
+      - {name: coverAlt, label: Cover image description, type: string, required: true}
+      - {name: description, label: Artist statement, type: text}
+      - name: gallery
+        label: Gallery artwork
+        type: object
+        list: true
+        fields:
+          - {name: image, type: image, required: true}
+          - {name: alt, label: Image description (accessibility), type: string, required: true}
+          - {name: caption, type: string}
+  - name: about
+    label: About page
+    type: file
+    path: content/about.yml
+    fields:
+      - {name: title, type: string, required: true}
+      - {name: description, label: About text, type: text}
+      - {name: image, type: image}
+      - {name: imageAlt, label: Image description, type: string}
+      - {name: showInNavigation, label: Show in main menu, type: boolean}

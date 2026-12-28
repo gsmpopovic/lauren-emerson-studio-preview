@@ -1,0 +1,6 @@
+---
+import {url,collections,settings} from '../lib/content';
+interface Props{title?:string;image?:string;alt?:string;collection?:boolean}
+const {title=settings.heroTitle||'Selected work',image=settings.heroImage||collections[0]?.cover,alt=settings.heroAlt||'',collection=false}=Astro.props;
+---
+<section class:list={['hero',collection&&'hero-collection']} aria-label={title}>{image&&<div class="hero-media"><img data-parallax src={url(image)} alt={alt} fetchpriority="high" decoding="async"/></div>}<div class="hero-shade"></div><div class="hero-content"><h1>{title}</h1>{!collection?<div class="hero-bottom"><p>{collections.map(c=>c.title).join(' / ')}</p><a class="hero-cta" href="#work">Explore work <span aria-hidden="true">↓</span></a></div>:<a class="hero-cta" href="#collection-content">View collection <span aria-hidden="true">↓</span></a>}</div></section>
